@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Background</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  min-height:100vh;
+  background:#1a0000;
+  overflow:hidden;
+}
+
+/* ===== RED GRID BACKGROUND ===== */
+.bg{
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(90deg, rgba(255,0,0,.18) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255,0,0,.18) 1px, transparent 1px),
+    radial-gradient(circle at 30% 30%, #3a0000, #120000);
+  background-size:80px 80px, 80px 80px, cover;
+  animation:gridMove 30s linear infinite;
+}
+
+/* glow layer */
+.bg::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 70% 60%, rgba(255,0,0,.15), transparent 60%);
+  animation:pulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes gridMove{
+  0%{background-position:0 0,0 0,center}
+  100%{background-position:400px 240px,240px 400px,center}
+}
+
+@keyframes pulse{
+  from{opacity:.25}
+  to{opacity:.55}
+}
+</style>
+</head>
+
+<body>
+<div class="bg"></div>
+</body>
+</html>
